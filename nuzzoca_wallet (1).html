@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuzzoca Wallet</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0c12;color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.5;min-height:100vh}
+.hdr{background:#111420;border-bottom:1px solid rgba(255,255,255,.08);padding:13px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:11px}
+.logo-ico{width:38px;height:38px;background:#1a1f35;border:2px solid #4f46e5;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.logo-t{font-size:18px;font-weight:800;letter-spacing:-.5px;color:#fff}
+.logo-s{font-size:10px;color:#64748b;text-transform:uppercase;letter-spacing:.6px}
+.live{background:rgba(34,197,94,.12);color:#22c55e;border:1px solid rgba(34,197,94,.25);border-radius:20px;padding:3px 11px;font-size:11px;font-weight:700;display:flex;align-items:center;gap:5px}
+.dot{width:6px;height:6px;background:#22c55e;border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.nav{background:#111420;border-bottom:1px solid rgba(255,255,255,.06);display:flex;flex-wrap:wrap;padding:0 10px;gap:0;overflow-x:auto}
+.ni{padding:11px 13px;font-size:11px;font-weight:700;color:#64748b;cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;white-space:nowrap;text-transform:uppercase;letter-spacing:.4px;user-select:none}
+.ni:hover{color:#e2e8f0}
+.ni.active{color:#818cf8;border-bottom-color:#818cf8}
+.main{padding:16px;display:flex;flex-direction:column;gap:13px;max-width:1200px;margin:0 auto}
+.sec{display:none;flex-direction:column;gap:13px}
+.sec.active{display:flex}
+.card{background:#111420;border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:16px}
+.ct{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#475569;margin-bottom:11px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:700px){.g4{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}}
+.met{background:#111420;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:14px}
+.ml{font-size:10px;color:#64748b;margin-bottom:5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.mv{font-size:22px;font-weight:800;letter-spacing:-1px;margin-bottom:3px}
+.wlt{border-radius:13px;padding:14px;border:1px solid rgba(255,255,255,.08);cursor:pointer;transition:transform .15s,box-shadow .15s;user-select:none}
+.wlt:hover{transform:translateY(-2px)}
+.wlt-ico{font-size:22px;margin-bottom:7px}
+.wlt-name{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;opacity:.7}
+.wlt-bal{font-size:20px;font-weight:800;letter-spacing:-.5px}
+.wlt-sub{font-size:10px;opacity:.55;margin-top:2px}
+.tx{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#171c2e;border-radius:9px;border:1px solid rgba(255,255,255,.05);margin-bottom:7px;cursor:pointer;transition:background .15s}
+.tx:hover{background:#1e2540}
+.tx-ico{width:34px;height:34px;border-radius:9px;background:#1e2540;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.tx-inf{flex:1;min-width:0}
+.tx-n{font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tx-m{font-size:10px;color:#64748b;display:flex;flex-wrap:wrap;gap:5px;margin-top:2px;align-items:center}
+.tx-amt{font-size:15px;font-weight:800;text-align:right;flex-shrink:0;letter-spacing:-.3px}
+.tx-st{font-size:10px;color:#64748b;text-align:right;margin-top:1px}
+.tag{font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;display:inline-block}
+.tg{background:rgba(34,197,94,.12);color:#22c55e}
+.tr{background:rgba(239,68,68,.12);color:#ef4444}
+.ty{background:rgba(234,179,8,.12);color:#eab308}
+.tb{background:rgba(99,102,241,.12);color:#818cf8}
+.to{background:rgba(249,115,22,.12);color:#f97316}
+.tgr{background:rgba(100,116,139,.12);color:#94a3b8}
+.tp{background:rgba(168,85,247,.12);color:#c084fc}
+.fg{display:flex;flex-direction:column;gap:5px}
+.fg label{font-size:10px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.5px}
+.fc{background:#171c2e;border:1px solid rgba(255,255,255,.09);border-radius:8px;padding:8px 10px;color:#e2e8f0;font-size:13px;outline:none;transition:border-color .15s;width:100%}
+.fc:focus{border-color:#4f46e5}
+.fc option{background:#171c2e}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.fr3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:10px}
+@media(max-width:600px){.fr{grid-template-columns:1fr}.fr3{grid-template-columns:1fr}}
+.brow{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.btn{padding:9px 16px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;border:none;transition:all .15s}
+.btn-p{background:#4f46e5;color:#fff}
+.btn-p:hover{background:#4338ca}
+.btn-s{background:#171c2e;color:#e2e8f0;border:1px solid rgba(255,255,255,.1)}
+.btn-s:hover{background:#1e2540}
+.btn-sm{padding:5px 10px;font-size:11px}
+.btn-ok{background:rgba(34,197,94,.12);color:#22c55e;border:1px solid rgba(34,197,94,.3);padding:5px 10px;font-size:11px;border-radius:7px;cursor:pointer;font-weight:700;transition:background .15s}
+.btn-ok:hover{background:rgba(34,197,94,.22)}
+.chip-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:11px}
+.chip{padding:5px 11px;border-radius:20px;font-size:11px;font-weight:700;cursor:pointer;border:1px solid rgba(255,255,255,.08);background:#171c2e;color:#64748b;transition:all .15s;user-select:none}
+.chip.active,.chip:hover{background:#4f46e5;color:#fff;border-color:#4f46e5}
+.shdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px;gap:8px;flex-wrap:wrap}
+.stitle{font-size:15px;font-weight:800;letter-spacing:-.3px}
+.pbar{height:4px;background:#1e2540;border-radius:2px;overflow:hidden;margin:4px 0 9px}
+.pfill{height:100%;border-radius:2px;transition:width .5s}
+.prj-card{background:#171c2e;border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:14px;margin-bottom:9px}
+.sub-item{display:flex;align-items:center;gap:8px;padding:6px 9px;background:#1e2540;border-radius:7px;margin-bottom:5px;font-size:12px}
+.avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0}
+.scad-card{background:#171c2e;border-radius:10px;padding:11px 14px;border-left:3px solid;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.al{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:9px;margin-bottom:8px}
+.al-b{background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.2)}
+.al-w{background:rgba(234,179,8,.08);border:1px solid rgba(234,179,8,.2)}
+.al-g{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2)}
+.al-r{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2)}
+.al-ti{font-weight:700;font-size:12px;margin-bottom:2px}
+.al-t{font-size:11px;line-height:1.5}
+.tbl{width:100%;border-collapse:collapse;table-layout:fixed}
+.tbl th{text-align:left;padding:8px 9px;font-size:10px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.4px;border-bottom:1px solid rgba(255,255,255,.07)}
+.tbl td{padding:9px 9px;border-bottom:1px solid rgba(255,255,255,.04);font-size:12px;vertical-align:middle;overflow:hidden;text-overflow:ellipsis}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:#171c2e}
+.pill{display:inline-flex;align-items:center;padding:3px 8px;border-radius:20px;font-size:10px;font-weight:700}
+.pill-g{background:rgba(34,197,94,.12);color:#22c55e}
+.pill-y{background:rgba(234,179,8,.12);color:#eab308}
+.pill-r{background:rgba(239,68,68,.12);color:#ef4444}
+.pill-b{background:rgba(99,102,241,.12);color:#818cf8}
+.divider{height:1px;background:rgba(255,255,255,.06);margin:12px 0}
+.empty{text-align:center;padding:24px;color:#64748b;font-size:13px}
+.toast{position:fixed;bottom:20px;right:20px;background:#1e2540;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:12px 18px;font-size:13px;font-weight:600;z-index:9999;opacity:0;transform:translateY(10px);transition:all .3s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="logo">
+    <div class="logo-ico">🐟</div>
+    <div>
+      <div class="logo-t">Nuzzoca Wallet</div>
+      <div class="logo-s">Il tuo controllo finanziario</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center">
+    <div style="font-size:11px;color:#475569" id="clk"></div>
+    <div class="live"><div class="dot"></div>Live</div>
+  </div>
+</div>
+
+<div class="nav" id="nav">
+  <div class="ni active" onclick="go('dash')">🏠 Home</div>
+  <div class="ni" onclick="go('wallets')">👛 Portafogli</div>
+  <div class="ni" onclick="go('tx')">💸 Movimenti</div>
+  <div class="ni" onclick="go('prj')">🚀 Progetti</div>
+  <div class="ni" onclick="go('prestiti')">🤝 Prestiti</div>
+  <div class="ni" onclick="go('inv')">🧾 Fatture</div>
+  <div class="ni" onclick="go('scad')">📅 Scadenze</div>
+  <div class="ni" onclick="go('budget')">🎯 Budget</div>
+  <div class="ni" onclick="go('report')">📈 Report</div>
+  <div class="ni" onclick="go('add')">➕ Aggiungi</div>
+</div>
+
+<div class="main">
+
+<!-- HOME -->
+<div class="sec active" id="sec-dash">
+  <div class="g4" id="wlt-summary"></div>
+  <div class="g4">
+    <div class="met"><div class="ml">Saldo totale</div><div class="mv" style="color:#22c55e" id="d-tot">€0</div><div style="font-size:10px;color:#64748b">tutti i portafogli</div></div>
+    <div class="met"><div class="ml">Entrate mese</div><div class="mv" style="color:#818cf8" id="d-in">€0</div><div style="font-size:10px;color:#64748b">movimenti in entrata</div></div>
+    <div class="met"><div class="ml">Uscite mese</div><div class="mv" style="color:#ef4444" id="d-out">€0</div><div style="font-size:10px;color:#64748b">movimenti in uscita</div></div>
+    <div class="met"><div class="ml">Prestiti aperti</div><div class="mv" style="color:#f97316" id="d-pr">€0</div><div style="font-size:10px;color:#64748b">da riscuotere</div></div>
+  </div>
+  <div class="g2">
+    <div class="card"><div class="ct">Scadenze imminenti</div><div id="d-scad"></div></div>
+    <div class="card"><div class="ct">Spese personali — mese corrente</div><div id="d-personal"></div></div>
+  </div>
+  <div class="card">
+    <div class="shdr"><div class="ct" style="margin:0">Ultimi movimenti</div><button class="btn btn-s btn-sm" onclick="go('tx')">Vedi tutti</button></div>
+    <div id="d-tx"></div>
+  </div>
+  <div class="card">
+    <div class="ct">💡 Suggerimenti finanziari</div>
+    <div id="d-tips"></div>
+  </div>
+</div>
+
+<!-- PORTAFOGLI -->
+<div class="sec" id="sec-wallets">
+  <div class="g4" id="wlt-full"></div>
+  <div class="card">
+    <div class="ct">Movimenti per portafoglio</div>
+    <div class="chip-row" id="wlt-chips"></div>
+    <div id="wlt-tx"></div>
+  </div>
+</div>
+
+<!-- MOVIMENTI -->
+<div class="sec" id="sec-tx">
+  <div class="card">
+    <div class="shdr"><div class="stitle">Movimenti</div><button class="btn btn-p btn-sm" onclick="go('add');setTab('movimento')">+ Aggiungi</button></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center">
+      <input class="fc" type="text" id="tx-q" placeholder="🔍 Cerca descrizione, categoria, progetto..." style="flex:2;min-width:150px" oninput="renderTx()">
+      <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+        <span style="font-size:10px;color:#64748b;font-weight:700">DAL</span>
+        <input class="fc" type="date" id="tx-fd" style="width:130px" onchange="renderTx()">
+        <input class="fc" type="time" id="tx-ft" style="width:95px" onchange="renderTx()">
+        <span style="font-size:10px;color:#64748b;font-weight:700">AL</span>
+        <input class="fc" type="date" id="tx-td" style="width:130px" onchange="renderTx()">
+        <input class="fc" type="time" id="tx-tt" style="width:95px" onchange="renderTx()">
+      </div>
+    </div>
+    <div class="chip-row" id="tx-type-row">
+      <div class="chip active" onclick="fTxT('all',this)">Tutti</div>
+      <div class="chip" onclick="fTxT('income',this)">💚 Entrate</div>
+      <div class="chip" onclick="fTxT('expense',this)">🔴 Uscite</div>
+      <div class="chip" onclick="fTxT('personal',this)">🏠 Personali</div>
+      <div class="chip" onclick="fTxT('pending',this)">🟡 In attesa</div>
+      <div class="chip" onclick="fTxT('investment',this)">🔵 Investimenti</div>
+      <div class="chip" onclick="fTxT('advance',this)">🟠 Anticipi</div>
+    </div>
+    <div class="chip-row" id="tx-cat-row">
+      <div class="chip active" onclick="fTxC('all',this)">Tutte cat.</div>
+      <div class="chip" onclick="fTxC('Cibo',this)">🍕 Cibo</div>
+      <div class="chip" onclick="fTxC('Ristoranti',this)">🍷 Ristoranti</div>
+      <div class="chip" onclick="fTxC('Spesa',this)">🛒 Spesa</div>
+      <div class="chip" onclick="fTxC('Divertimento',this)">🎮 Divertimento</div>
+      <div class="chip" onclick="fTxC('Trasporti',this)">🚗 Trasporti</div>
+      <div class="chip" onclick="fTxC('Salute',this)">💊 Salute</div>
+      <div class="chip" onclick="fTxC('Casa',this)">🏠 Casa</div>
+      <div class="chip" onclick="fTxC('Consulenza',this)">💼 Consulenza</div>
+      <div class="chip" onclick="fTxC('Software',this)">💻 Software</div>
+    </div>
+    <div id="tx-count" style="font-size:11px;color:#64748b;margin-bottom:8px"></div>
+    <div id="tx-list"></div>
+  </div>
+</div>
+
+<!-- PROGETTI -->
+<div class="sec" id="sec-prj">
+  <div class="card">
+    <div class="shdr">
+      <div class="stitle">Progetti & Startup</div>
+      <div style="display:flex;gap:7px">
+        <button class="btn btn-s btn-sm" onclick="go('add');setTab('sottoprogetto')">+ Sotto-progetto</button>
+        <button class="btn btn-p btn-sm" onclick="go('add');setTab('progetto')">+ Nuovo progetto</button>
+      </div>
+    </div>
+    <div id="prj-list"></div>
+  </div>
+</div>
+
+<!-- PRESTITI -->
+<div class="sec" id="sec-prestiti">
+  <div class="g3">
+    <div class="met"><div class="ml">Totale prestato</div><div class="mv" style="color:#f97316" id="pr-tot">€0</div></div>
+    <div class="met"><div class="ml">Da riscuotere</div><div class="mv" style="color:#eab308" id="pr-open">€0</div></div>
+    <div class="met"><div class="ml">Restituiti</div><div class="mv" style="color:#22c55e" id="pr-closed">€0</div></div>
+  </div>
+  <div class="card">
+    <div class="shdr"><div class="stitle">Gestione prestiti</div><button class="btn btn-p btn-sm" onclick="go('add');setTab('prestito')">+ Nuovo prestito</button></div>
+    <div class="chip-row">
+      <div class="chip active" onclick="fPr('all',this)">Tutti</div>
+      <div class="chip" onclick="fPr('open',this)">Aperti</div>
+      <div class="chip" onclick="fPr('closed',this)">Restituiti</div>
+    </div>
+    <div id="pr-list"></div>
+  </div>
+</div>
+
+<!-- FATTURE -->
+<div class="sec" id="sec-inv">
+  <div class="g3">
+    <div class="met"><div class="ml">Totale emesso</div><div class="mv" style="color:#818cf8" id="inv-tot">€0</div></div>
+    <div class="met"><div class="ml">Da incassare</div><div class="mv" style="color:#eab308" id="inv-pend">€0</div></div>
+    <div class="met"><div class="ml">Scadute</div><div class="mv" style="color:#ef4444" id="inv-ov">€0</div></div>
+  </div>
+  <div class="card">
+    <div class="shdr"><div class="stitle">Fatture emesse</div><button class="btn btn-p btn-sm" onclick="go('add');setTab('fattura')">+ Nuova fattura</button></div>
+    <div style="overflow-x:auto">
+    <table class="tbl">
+      <colgroup><col style="width:65px"><col style="width:140px"><col style="width:110px"><col style="width:80px"><col style="width:80px"><col style="width:90px"><col style="width:100px"></colgroup>
+      <thead><tr><th>#</th><th>Cliente</th><th>Progetto</th><th>Importo</th><th>Scadenza</th><th>Stato</th><th>Azione</th></tr></thead>
+      <tbody id="inv-body"></tbody>
+    </table>
+    </div>
+  </div>
+</div>
+
+<!-- SCADENZE -->
+<div class="sec" id="sec-scad">
+  <div class="g3">
+    <div class="met"><div class="ml">Prossimi 30 giorni</div><div class="mv" style="color:#ef4444" id="sc-30">€0</div></div>
+    <div class="met"><div class="ml">Prossimi 90 giorni</div><div class="mv" style="color:#eab308" id="sc-90">€0</div></div>
+    <div class="met"><div class="ml">Ricorrenti annui</div><div class="mv" style="color:#818cf8" id="sc-rec">€0</div></div>
+  </div>
+  <div class="card">
+    <div class="shdr"><div class="stitle">Scadenze & Pagamenti futuri</div><button class="btn btn-p btn-sm" onclick="go('add');setTab('scadenza')">+ Aggiungi</button></div>
+    <div class="chip-row">
+      <div class="chip active" onclick="fSc('all',this)">Tutte</div>
+      <div class="chip" onclick="fSc('piva',this)">🏛 P.IVA / Fisco</div>
+      <div class="chip" onclick="fSc('auto',this)">🚗 Auto</div>
+      <div class="chip" onclick="fSc('casa',this)">🏠 Casa</div>
+      <div class="chip" onclick="fSc('abbonamento',this)">📱 Abbonamenti</div>
+      <div class="chip" onclick="fSc('altro',this)">📦 Altro</div>
+    </div>
+    <div id="sc-list"></div>
+  </div>
+</div>
+
+<!-- BUDGET -->
+<div class="sec" id="sec-budget">
+  <!-- Overview metrics -->
+  <div class="g4" id="bud-overview"></div>
+
+  <!-- Monthly budget selector + alert bar -->
+  <div class="card" style="padding:14px 16px">
+    <div class="shdr">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <div class="stitle">Budget mensile</div>
+        <select class="fc" id="bud-month" style="width:auto;padding:6px 10px" onchange="renderBudget()"></select>
+      </div>
+      <button class="btn btn-p btn-sm" onclick="go('add');setTab('budget')">⚙️ Modifica budget</button>
+    </div>
+    <div id="bud-alerts"></div>
+  </div>
+
+  <!-- Category budget cards grid -->
+  <div class="g2" id="bud-grid"></div>
+
+  <!-- All categories table -->
+  <div class="card">
+    <div class="ct">Riepilogo tutte le categorie</div>
+    <div id="bud-table"></div>
+  </div>
+</div>
+
+<!-- REPORT -->
+<div class="sec" id="sec-report">
+  <div class="card">
+    <div class="shdr">
+      <div class="stitle">Report mensile</div>
+      <select class="fc" style="width:auto;padding:7px 10px" id="rep-month" onchange="renderReport()"></select>
+    </div>
+    <div class="g3" style="margin-bottom:13px" id="rep-metrics"></div>
+    <div class="divider"></div>
+    <div class="ct">Spese personali per categoria</div>
+    <div id="rep-cats"></div>
+    <div class="divider"></div>
+    <div class="ct">Analisi & suggerimenti</div>
+    <div id="rep-tips"></div>
+  </div>
+</div>
+
+<!-- AGGIUNGI -->
+<div class="sec" id="sec-add">
+  <div class="card">
+    <div class="chip-row" id="add-tabs">
+      <div class="chip active" onclick="setTab('movimento')">💸 Movimento</div>
+      <div class="chip" onclick="setTab('prestito')">🤝 Prestito</div>
+      <div class="chip" onclick="setTab('fattura')">🧾 Fattura</div>
+      <div class="chip" onclick="setTab('scadenza')">📅 Scadenza</div>
+      <div class="chip" onclick="setTab('progetto')">🚀 Progetto</div>
+      <div class="chip" onclick="setTab('budget')">🎯 Budget</div>
+      <div class="chip" onclick="setTab('sottoprogetto')">🔖 Sotto-progetto</div>
+    </div>
+
+    <div id="f-movimento">
+      <div class="stitle" style="margin-bottom:13px">Nuovo movimento</div>
+      <div class="fr"><div class="fg"><label>Tipo movimento</label><select class="fc" id="mt" onchange="updateCats()"><option value="income">💚 Entrata</option><option value="expense">🔴 Uscita aziendale</option><option value="personal">🏠 Spesa personale</option><option value="pending">🟡 Da incassare</option><option value="investment">🔵 Investimento</option><option value="advance">🟠 Anticipo</option></select></div><div class="fg"><label>Importo (€)</label><input class="fc" type="number" id="ma" placeholder="0.00" step="0.01" min="0"></div></div>
+      <div class="fr"><div class="fg"><label>Descrizione</label><input class="fc" type="text" id="md" placeholder="Es. Fattura Acme, Pizza Margherita, Benzina..."></div><div class="fg"><label>Portafoglio</label><select class="fc" id="mw"><option value="contanti">💵 Contanti</option><option value="amex">💳 AMEX</option><option value="buddybank">🟣 Buddybank</option><option value="paypal">🔵 PayPal</option></select></div></div>
+      <div class="fr"><div class="fg"><label>Categoria</label><select class="fc" id="mc"></select></div><div class="fg"><label>Progetto (opzionale)</label><select class="fc" id="mp" onchange="updateSubs()"><option value="">— Nessuno —</option></select></div></div>
+      <div class="fr"><div class="fg"><label>Sotto-progetto (opzionale)</label><select class="fc" id="ms"><option value="">— Nessuno —</option></select></div><div class="fg"><label>Data e ora</label><div style="display:flex;gap:6px"><input class="fc" type="date" id="mdate" style="flex:1"><input class="fc" type="time" id="mtime" style="width:95px"></div></div></div>
+      <div class="fr"><div class="fg"><label>Note (opzionale)</label><input class="fc" type="text" id="mnote" placeholder="Aggiungi una nota..."></div><div></div></div>
+      <div class="brow"><button class="btn btn-s" onclick="go('dash')">Annulla</button><button class="btn btn-p" onclick="addTx()">Aggiungi movimento ↗</button></div>
+    </div>
+
+    <div id="f-prestito" style="display:none">
+      <div class="stitle" style="margin-bottom:13px">Nuovo prestito</div>
+      <div class="fr"><div class="fg"><label>Nome persona</label><input class="fc" type="text" id="pn" placeholder="Es. Marco Rossi"></div><div class="fg"><label>Importo prestato (€)</label><input class="fc" type="number" id="pa" placeholder="0.00" step="0.01" min="0"></div></div>
+      <div class="fr"><div class="fg"><label>Portafoglio uscita</label><select class="fc" id="pw"><option value="contanti">💵 Contanti</option><option value="amex">💳 AMEX</option><option value="buddybank">🟣 Buddybank</option><option value="paypal">🔵 PayPal</option></select></div><div class="fg"><label>Metodo consegna denaro</label><select class="fc" id="pm"><option>💵 Contanti</option><option>🔵 PayPal</option><option>🟣 Buddybank</option><option>🏦 Bonifico</option><option>🔄 Revolut</option><option>⚡ Satispay</option></select></div></div>
+      <div class="fr"><div class="fg"><label>Data del prestito</label><input class="fc" type="date" id="pd"></div><div class="fg"><label>Restituzione attesa entro</label><input class="fc" type="date" id="pdue"></div></div>
+      <div class="fr"><div class="fg"><label>Note</label><input class="fc" type="text" id="pnote" placeholder="Es. Spese emergenza, vacanza..."></div><div></div></div>
+      <div class="brow"><button class="btn btn-s" onclick="go('dash')">Annulla</button><button class="btn btn-p" onclick="addPrestito()">Registra prestito ↗</button></div>
+    </div>
+
+    <div id="f-fattura" style="display:none">
+      <div class="stitle" style="margin-bottom:13px">Nuova fattura</div>
+      <div class="fr"><div class="fg"><label>Nome cliente</label><input class="fc" type="text" id="fn" placeholder="Es. Mario Rossi"></div><div class="fg"><label>Azienda / Ragione sociale</label><input class="fc" type="text" id="fco" placeholder="Es. Acme Corp Srl"></div></div>
+      <div class="fr"><div class="fg"><label>P.IVA / Codice fiscale</label><input class="fc" type="text" id="fpiva" placeholder="Es. IT01234567890"></div><div class="fg"><label>Email cliente</label><input class="fc" type="email" id="fmail" placeholder="cliente@email.com"></div></div>
+      <div class="fr"><div class="fg"><label>Importo (€)</label><input class="fc" type="number" id="famt" placeholder="0.00" step="0.01" min="0"></div><div class="fg"><label>Progetto collegato</label><select class="fc" id="fprj"></select></div></div>
+      <div class="fr"><div class="fg"><label>Descrizione servizio</label><input class="fc" type="text" id="fdesc" placeholder="Es. Sviluppo backend Q2 2025"></div><div class="fg"><label>Scadenza pagamento</label><input class="fc" type="date" id="fdue"></div></div>
+      <div class="brow"><button class="btn btn-s" onclick="go('inv')">Annulla</button><button class="btn btn-p" onclick="addFattura()">Emetti fattura ↗</button></div>
+    </div>
+
+    <div id="f-scadenza" style="display:none">
+      <div class="stitle" style="margin-bottom:13px">Nuova scadenza / pagamento futuro</div>
+      <div class="fr"><div class="fg"><label>Descrizione</label><input class="fc" type="text" id="sd" placeholder="Es. Bollo auto, IVA maggio, Assicurazione RC..."></div><div class="fg"><label>Importo (€)</label><input class="fc" type="number" id="sa" placeholder="0.00" step="0.01" min="0"></div></div>
+      <div class="fr"><div class="fg"><label>Categoria</label><select class="fc" id="scat"><option value="piva">🏛 P.IVA / Fisco</option><option value="auto">🚗 Auto</option><option value="casa">🏠 Casa</option><option value="abbonamento">📱 Abbonamento</option><option value="altro">📦 Altro</option></select></div><div class="fg"><label>Data scadenza</label><input class="fc" type="date" id="sdate"></div></div>
+      <div class="fr"><div class="fg"><label>Ricorrenza</label><select class="fc" id="sr"><option value="no">Una tantum</option><option value="monthly">Mensile</option><option value="quarterly">Trimestrale</option><option value="yearly">Annuale</option></select></div><div class="fg"><label>Portafoglio pagamento</label><select class="fc" id="sw"><option value="contanti">💵 Contanti</option><option value="amex">💳 AMEX</option><option value="buddybank">🟣 Buddybank</option><option value="paypal">🔵 PayPal</option></select></div></div>
+      <div class="brow"><button class="btn btn-s" onclick="go('scad')">Annulla</button><button class="btn btn-p" onclick="addScad()">Salva scadenza ↗</button></div>
+    </div>
+
+    <div id="f-progetto" style="display:none">
+      <div class="stitle" style="margin-bottom:13px">Nuovo progetto</div>
+      <div class="fr"><div class="fg"><label>Nome progetto</label><input class="fc" type="text" id="npn" placeholder="Es. 🚀 App iOS 2025"></div><div class="fg"><label>Tipo</label><select class="fc" id="npt"><option>Startup</option><option>Attivo</option><option>Freelance</option><option>Budget personale</option></select></div></div>
+      <div class="fr"><div class="fg"><label>Budget totale (€)</label><input class="fc" type="number" id="npb" placeholder="0.00" step="0.01" min="0"></div><div class="fg"><label>ROI / Rendimento atteso</label><input class="fc" type="text" id="nproi" placeholder="Es. +40% o €10.000"></div></div>
+      <div class="fr"><div class="fg"><label>Data rientro / completamento</label><input class="fc" type="text" id="nprn" placeholder="Es. Dicembre 2025"></div><div class="fg"><label>Data inizio</label><input class="fc" type="date" id="npstart"></div></div>
+      <div class="brow"><button class="btn btn-s" onclick="go('prj')">Annulla</button><button class="btn btn-p" onclick="addProgetto()">Crea progetto ↗</button></div>
+    </div>
+
+    <div id="f-budget" style="display:none">
+      <div class="stitle" style="margin-bottom:6px">Gestione budget mensile per categoria</div>
+      <div style="font-size:12px;color:#64748b;margin-bottom:16px">Imposta quanto vuoi spendere al mese per ogni categoria. Il valore 0 significa nessun limite impostato.</div>
+      <div id="budget-form-grid"></div>
+      <div class="brow"><button class="btn btn-s" onclick="go('budget')">Annulla</button><button class="btn btn-p" onclick="saveBudgets()">💾 Salva budget ↗</button></div>
+    </div>
+      <div class="stitle" style="margin-bottom:13px">Nuovo sotto-progetto</div>
+      <div class="fr"><div class="fg"><label>Progetto padre</label><select class="fc" id="spp"></select></div><div class="fg"><label>Nome sotto-progetto</label><input class="fc" type="text" id="spn" placeholder="Es. UI/UX Design, Backend API..."></div></div>
+      <div class="fr"><div class="fg"><label>Stato</label><select class="fc" id="sps"><option>Da iniziare</option><option>In corso</option><option>Completato</option><option>Ricorrente</option><option>Sospeso</option></select></div><div class="fg"><label>Budget previsto (€)</label><input class="fc" type="number" id="spb" placeholder="0.00" step="0.01" min="0"></div></div>
+      <div class="fr"><div class="fg"><label>Responsabile</label><input class="fc" type="text" id="spow" placeholder="Es. Mario, Team dev, Esterno..."></div><div class="fg"><label>Scadenza</label><input class="fc" type="date" id="spdue"></div></div>
+      <div class="fr"><div class="fg"><label>Note</label><input class="fc" type="text" id="spnote" placeholder="Descrizione o note aggiuntive..."></div><div></div></div>
+      <div class="brow"><button class="btn btn-s" onclick="go('prj')">Annulla</button><button class="btn btn-p" onclick="addSub()">Aggiungi sotto-progetto ↗</button></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────
+const W={
+  contanti:{name:'Contanti',icon:'💵',col:'#22c55e',bg:'rgba(34,197,94,.08)',br:'rgba(34,197,94,.3)',bal:420},
+  amex:    {name:'AMEX',    icon:'💳',col:'#818cf8',bg:'rgba(129,140,248,.08)',br:'rgba(129,140,248,.3)',bal:3200},
+  buddybank:{name:'Buddybank',icon:'🟣',col:'#a855f7',bg:'rgba(168,85,247,.08)',br:'rgba(168,85,247,.3)',bal:8650},
+  paypal:  {name:'PayPal',  icon:'🔵',col:'#3b82f6',bg:'rgba(59,130,246,.08)',br:'rgba(59,130,246,.3)',bal:980},
+};
+const CATS={
+  income:  ['Consulenza','Freelance','Startup','E-commerce','Bonus','Rimborso','Altro'],
+  expense: ['Software','Marketing','Ufficio','Fornitore','Hardware','Professionale','Altro'],
+  personal:['🍕 Cibo','🍷 Ristoranti & Bar','🛒 Spesa supermercato','🎮 Divertimento','🎬 Streaming & Intrattenimento','👕 Abbigliamento & Moda','💊 Salute & Farmacia','🚗 Trasporti & Benzina','✈️ Viaggi & Vacanze','🏠 Casa & Utilities','📚 Formazione','🎁 Regali','💈 Cura personale','🐾 Animali domestici','🍺 Aperitivi & Uscite','Altro'],
+  pending: ['Da fatturare','Acconto ricevuto','Rimborso atteso','Saldo progetto','Altro'],
+  investment:['Startup','Immobiliare','Azioni/ETF','Crypto','Prestito fruttifero','Altro'],
+  advance: ['Anticipo cliente','Anticipo fornitore','Spese progetto anticipate','Altro'],
+};
+const PB_DEFAULT={'🍕 Cibo':200,'🍷 Ristoranti & Bar':200,'🛒 Spesa supermercato':250,'🎮 Divertimento':150,'🎬 Streaming & Intrattenimento':50,'👕 Abbigliamento & Moda':100,'💊 Salute & Farmacia':80,'🚗 Trasporti & Benzina':200,'✈️ Viaggi & Vacanze':0,'🏠 Casa & Utilities':900,'📚 Formazione':50,'🎁 Regali':50,'💈 Cura personale':70,'🐾 Animali domestici':0,'🍺 Aperitivi & Uscite':100,'Altro':100};
+let PB={...PB_DEFAULT};
+
+let TX=[
+  {id:1,type:'income',amount:3200,desc:'Fattura Acme Corp',cat:'Consulenza',prj:'Consulenza IT',sub:'Progetto Alpha',wallet:'buddybank',date:'2025-05-02',time:'09:30',note:''},
+  {id:2,type:'expense',amount:580,desc:'Abbonamenti SaaS',cat:'Software',prj:'AppMobile SaaS',sub:'Backend API',wallet:'amex',date:'2025-05-03',time:'11:00',note:''},
+  {id:3,type:'income',amount:1800,desc:'Saldo StartupXYZ',cat:'Startup',prj:'AppMobile SaaS',sub:'',wallet:'paypal',date:'2025-05-04',time:'14:22',note:''},
+  {id:4,type:'personal',amount:420,desc:'Supermercato Conad',cat:'🛒 Spesa supermercato',prj:'',sub:'',wallet:'amex',date:'2025-05-04',time:'18:45',note:''},
+  {id:5,type:'personal',amount:85,desc:'Ristorante da Pino',cat:'🍷 Ristoranti & Bar',prj:'',sub:'',wallet:'contanti',date:'2025-05-05',time:'20:10',note:'Cena con cliente'},
+  {id:6,type:'pending',amount:2500,desc:'Fattura Fashion House',cat:'Da fatturare',prj:'E-commerce Fashion',sub:'',wallet:'buddybank',date:'2025-05-05',time:'09:00',note:''},
+  {id:7,type:'personal',amount:900,desc:'Affitto ufficio maggio',cat:'🏠 Casa & Utilities',prj:'',sub:'',wallet:'buddybank',date:'2025-05-01',time:'08:00',note:''},
+  {id:8,type:'income',amount:1200,desc:'Consulenza one-time',cat:'Consulenza',prj:'Consulenza IT',sub:'Manutenzione',wallet:'contanti',date:'2025-05-06',time:'10:15',note:''},
+  {id:9,type:'personal',amount:45,desc:'Palestra mensile',cat:'💊 Salute & Farmacia',prj:'',sub:'',wallet:'amex',date:'2025-05-02',time:'07:30',note:''},
+  {id:10,type:'personal',amount:60,desc:'Netflix + Spotify',cat:'🎬 Streaming & Intrattenimento',prj:'',sub:'',wallet:'amex',date:'2025-05-01',time:'00:01',note:''},
+  {id:11,type:'personal',amount:120,desc:'Benzina Shell A3',cat:'🚗 Trasporti & Benzina',prj:'',sub:'',wallet:'amex',date:'2025-05-03',time:'16:20',note:''},
+  {id:12,type:'personal',amount:35,desc:'Gelato con amici',cat:'🍺 Aperitivi & Uscite',prj:'',sub:'',wallet:'contanti',date:'2025-05-05',time:'16:00',note:''},
+  {id:13,type:'investment',amount:5000,desc:'Investimento E-commerce Q3',cat:'Startup',prj:'E-commerce Fashion',sub:'Shopify setup',wallet:'buddybank',date:'2025-05-01',time:'09:00',note:'Atteso rientro luglio'},
+];
+let PRJ=[
+  {id:1,name:'🚀 AppMobile SaaS',badge:'Startup',bc:'tb',budget:10000,spent:12000,advance:3200,rientro:'Set 2025',roi:'+45%',col:'#818cf8',subs:[
+    {name:'UI/UX Design',status:'Completato',col:'#22c55e',spent:2200,owner:'Team design',due:'2025-03-01',note:''},
+    {name:'Backend API',status:'In corso',col:'#eab308',spent:4800,owner:'Dev team',due:'2025-07-01',note:''},
+    {name:'Marketing launch',status:'Da iniziare',col:'#64748b',spent:0,owner:'—',due:'2025-08-01',note:''},
+  ]},
+  {id:2,name:'🛒 E-commerce Fashion',badge:'Attivo',bc:'tg',budget:8000,spent:5000,advance:0,rientro:'Lug 2025',roi:'+28%',col:'#22c55e',subs:[
+    {name:'Shopify setup',status:'Completato',col:'#22c55e',spent:1200,owner:'Mario',due:'',note:''},
+    {name:'Contenuti & foto',status:'In corso',col:'#eab308',spent:1800,owner:'Giulia',due:'2025-06-01',note:''},
+  ]},
+  {id:3,name:'💼 Consulenza IT',badge:'Attivo',bc:'tg',budget:20000,spent:18500,advance:0,rientro:'Dic 2025',roi:'68% margine',col:'#818cf8',subs:[
+    {name:'Progetto Alpha',status:'Completato',col:'#22c55e',spent:8000,owner:'',due:'',note:''},
+    {name:'Progetto Beta',status:'In corso',col:'#eab308',spent:6500,owner:'',due:'2025-09-01',note:''},
+    {name:'Manutenzione',status:'Ricorrente',col:'#818cf8',spent:4000,owner:'',due:'',note:''},
+  ]},
+];
+let PR=[
+  {id:1,name:'Marco Rossi',ini:'MR',col:'#818cf8',amount:500,date:'2025-03-10',due:'2025-05-01',method:'💵 Contanti',note:'Emergenza',status:'closed',closedDate:'2025-05-03',closedW:'contanti'},
+  {id:2,name:'Sara Bianchi',ini:'SB',col:'#22c55e',amount:1200,date:'2025-04-02',due:'2025-06-15',method:'🔵 PayPal',note:'Vacanza',status:'open'},
+  {id:3,name:'Luca Ferrari',ini:'LF',col:'#eab308',amount:800,date:'2025-04-20',due:'2025-07-01',method:'💵 Contanti',note:'',status:'open'},
+  {id:4,name:'Giulia Marino',ini:'GM',col:'#f97316',amount:800,date:'2025-02-14',due:'2025-04-30',method:'🔄 Revolut',note:'Prestito personale',status:'open'},
+];
+let INV=[
+  {num:'INV-001',name:'Luca Rossi',company:'Acme Corp Srl',piva:'IT01234567890',email:'luca@acme.it',prj:'Consulenza IT',desc:'Sviluppo backend Q1',amount:3200,due:'2025-04-15',status:'paid'},
+  {num:'INV-002',name:'Anna Verdi',company:'StartupXYZ',piva:'',email:'anna@xyz.it',prj:'AppMobile SaaS',desc:'Milestone 1 — UI',amount:1800,due:'2025-04-22',status:'paid'},
+  {num:'INV-003',name:'Carlo Bianchi',company:'Fashion House Srl',piva:'IT09876543210',email:'carlo@fashion.it',prj:'E-commerce Fashion',desc:'Setup shop + grafica',amount:2500,due:'2025-05-01',status:'pending'},
+  {num:'INV-004',name:'Marta Neri',company:'Tech Solutions SpA',piva:'',email:'marta@techsol.it',prj:'Consulenza IT',desc:'Security audit completo',amount:4100,due:'2025-05-10',status:'pending'},
+  {num:'INV-005',name:'Paolo Blu',company:'Digital Agency',piva:'',email:'',prj:'AppMobile SaaS',desc:'Design sprint 2gg',amount:900,due:'2025-04-28',status:'overdue'},
+  {num:'INV-006',name:'Giuseppe Verde',company:'',piva:'VRDGPP85M01F839K',email:'giuseppe@mail.it',prj:'Consulenza IT',desc:'Consulenza one-time',amount:2400,due:'2025-05-15',status:'pending'},
+];
+let SC=[
+  {id:1,desc:'Versamento IVA mensile',amount:1240,date:'2025-05-14',cat:'piva',wallet:'buddybank',recur:'monthly',paid:false},
+  {id:2,desc:'Contributi INPS artigiani',amount:680,date:'2025-06-16',cat:'piva',wallet:'buddybank',recur:'quarterly',paid:false},
+  {id:3,desc:'Acconto IRPEF (1ª rata)',amount:1850,date:'2025-06-30',cat:'piva',wallet:'buddybank',recur:'yearly',paid:false},
+  {id:4,desc:'Bollo auto — Fiat 500',amount:185,date:'2025-07-15',cat:'auto',wallet:'amex',recur:'yearly',paid:false},
+  {id:5,desc:'Assicurazione RC auto',amount:640,date:'2025-08-01',cat:'auto',wallet:'buddybank',recur:'yearly',paid:false},
+  {id:6,desc:'Tagliando auto',amount:280,date:'2025-09-10',cat:'auto',wallet:'amex',recur:'yearly',paid:false},
+  {id:7,desc:'Adobe Creative Cloud',amount:65,date:'2025-05-20',cat:'abbonamento',wallet:'amex',recur:'monthly',paid:false},
+  {id:8,desc:'Affitto ufficio',amount:900,date:'2025-06-01',cat:'casa',wallet:'buddybank',recur:'monthly',paid:false},
+  {id:9,desc:'Condominio',amount:220,date:'2025-06-10',cat:'casa',wallet:'buddybank',recur:'monthly',paid:false},
+  {id:10,desc:'Saldo IRPEF annuale',amount:920,date:'2025-11-30',cat:'piva',wallet:'buddybank',recur:'yearly',paid:false},
+  {id:11,desc:'Netflix',amount:18,date:'2025-05-25',cat:'abbonamento',wallet:'amex',recur:'monthly',paid:false},
+  {id:12,desc:'Spotify',amount:11,date:'2025-05-28',cat:'abbonamento',wallet:'amex',recur:'monthly',paid:false},
+  {id:13,desc:'Assicurazione vita',amount:450,date:'2025-10-01',cat:'altro',wallet:'buddybank',recur:'yearly',paid:false},
+];
+
+// ─── FILTERS ────────────────────────────────────────────
+let fTT='all',fTC='all',fPRF='all',fSCF='all',fWF='all';
+
+// ─── HELPERS ────────────────────────────────────────────
+const today=new Date().toISOString().split('T')[0];
+const fmt=d=>d?new Date(d+'T00:00:00').toLocaleDateString('it-IT',{day:'2-digit',month:'short',year:'numeric'}):'-';
+const fmtS=d=>d?new Date(d+'T00:00:00').toLocaleDateString('it-IT',{day:'2-digit',month:'short'}):'-';
+const eur=v=>'€'+parseFloat(Math.abs(v)).toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2});
+const dl=d=>Math.round((new Date(d+'T00:00:00')-new Date())/(864e5));
+const tCol=t=>({income:'#22c55e',expense:'#ef4444',personal:'#ef4444',pending:'#eab308',investment:'#818cf8',advance:'#f97316'})[t]||'#e2e8f0';
+const tSign=t=>({income:'+',expense:'-',personal:'-',pending:'~',investment:'→',advance:'↗'})[t]||'';
+const tLabel=t=>({income:'Entrata',expense:'Uscita',personal:'Spesa personale',pending:'In attesa',investment:'Investimento',advance:'Anticipo'})[t]||'';
+const tTagC=t=>({income:'tg',expense:'tr',personal:'tr',pending:'ty',investment:'tb',advance:'to'})[t]||'tgr';
+const tIco=t=>({income:'💚',expense:'🔴',personal:'🏠',pending:'⏳',investment:'📈',advance:'🟠'})[t]||'💰';
+const catIco=c=>({piva:'🏛',auto:'🚗',casa:'🏠',abbonamento:'📱',altro:'📦'})[c]||'📦';
+const recurL=r=>({no:'Una tantum',monthly:'Mensile',quarterly:'Trimestrale',yearly:'Annuale'})[r]||'';
+const statCols={'Completato':'#22c55e','In corso':'#eab308','Da iniziare':'#64748b','Ricorrente':'#818cf8','Sospeso':'#ef4444'};
+
+function toast(msg,col='#22c55e'){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.style.borderColor=col+'55';t.style.color=col;
+  t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// ─── CLOCK ──────────────────────────────────────────────
+function tick(){
+  const n=new Date();
+  const el=document.getElementById('clk');
+  if(el)el.textContent=n.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' · '+n.toLocaleDateString('it-IT',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});
+}
+setInterval(tick,1000);tick();
+
+// ─── NAVIGATION ─────────────────────────────────────────
+function go(id){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  const map=['dash','wallets','tx','prj','prestiti','inv','scad','budget','report','add'];
+  const idx=map.indexOf(id);
+  if(idx>=0)document.querySelectorAll('.ni')[idx].classList.add('active');
+  ({dash:renderDash,wallets:renderWallets,tx:renderTx,prj:renderPrj,prestiti:renderPr,inv:renderInv,scad:renderSc,budget:renderBudget,report:renderReport})[id]?.();
+  window.scrollTo(0,0);
+}
+
+// ─── TAB SWITCHER ────────────────────────────────────────
+function setTab(t){
+  const all=['movimento','prestito','fattura','scadenza','progetto','budget','sottoprogetto'];
+  all.forEach((x,i)=>{
+    document.getElementById('f-'+x).style.display=x===t?'block':'none';
+    document.querySelectorAll('#add-tabs .chip')[i]?.classList.toggle('active',x===t);
+  });
+  if(t==='movimento'){updateCats();populatePrj('mp');}
+  if(t==='sottoprogetto')populateSPP();
+  if(t==='fattura')populatePrj('fprj');
+  if(t==='budget')populateBudgetForm();
+}
+
+function populatePrj(id){
+  const el=document.getElementById(id);
+  if(!el)return;
+  el.innerHTML='<option value="">— Nessuno —</option>'+PRJ.map(p=>`<option>${p.name}</option>`).join('');
+}
+function updateCats(){
+  const t=document.getElementById('mt')?.value||'income';
+  const cats=CATS[t]||CATS.income;
+  const sel=document.getElementById('mc');
+  if(sel)sel.innerHTML=cats.map(c=>`<option>${c}</option>`).join('');
+  updateSubs();
+}
+function updateSubs(){
+  const pn=document.getElementById('mp')?.value;
+  const p=PRJ.find(x=>x.name===pn);
+  const el=document.getElementById('ms');
+  if(!el)return;
+  el.innerHTML='<option value="">— Nessuno —</option>'+(p?.subs?.length?p.subs.map(s=>`<option>${s.name}</option>`).join(''):'');
+}
+function populateSPP(){
+  const el=document.getElementById('spp');
+  if(el)el.innerHTML=PRJ.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
+}
+
+// ─── TX ITEM HTML ────────────────────────────────────────
+function txHTML(t){
+  const wl=W[t.wallet];
+  const ico=t.icon||tIco(t.type);
+  return`<div class="tx">
+    <div class="tx-ico">${ico}</div>
+    <div class="tx-inf">
+      <div class="tx-n">${t.desc}</div>
+      <div class="tx-m">
+        <span class="tag ${tTagC(t.type)}">${tLabel(t.type)}</span>
+        <span class="tag tgr">${t.cat}</span>
+        ${t.sub?`<span class="tag tp">🔖 ${t.sub}</span>`:''}
+        ${wl?`<span class="tag" style="background:${wl.bg};color:${wl.col}">${wl.icon} ${wl.name}</span>`:''}
+        <span style="color:#475569">${t.date}${t.time?' '+t.time:''}</span>
+        ${t.note?`<span style="font-style:italic;color:#475569">${t.note}</span>`:''}
+      </div>
+    </div>
+    <div>
+      <div class="tx-amt" style="color:${tCol(t.type)}">${tSign(t.type)}${eur(t.amount)}</div>
+      <div class="tx-st">${t.prj||'—'}</div>
+    </div>
+  </div>`;
+}
+
+// ─── DASHBOARD ──────────────────────────────────────────
+function renderDash(){
+  renderWltSummary();
+  // metrics
+  const income=TX.filter(t=>t.type==='income').reduce((a,t)=>a+t.amount,0);
+  const out=TX.filter(t=>['expense','personal'].includes(t.type)).reduce((a,t)=>a+t.amount,0);
+  const openPr=PR.filter(p=>p.status==='open').reduce((a,p)=>a+p.amount,0);
+  document.getElementById('d-in').textContent=eur(income);
+  document.getElementById('d-out').textContent=eur(out);
+  document.getElementById('d-pr').textContent=eur(openPr);
+  // recent tx
+  document.getElementById('d-tx').innerHTML=TX.slice(0,6).map(txHTML).join('');
+  // scadenze
+  const soon=SC.filter(s=>!s.paid).sort((a,b)=>new Date(a.date)-new Date(b.date)).slice(0,4);
+  document.getElementById('d-scad').innerHTML=soon.length?soon.map(s=>{
+    const d=dl(s.date);const col=d<0?'#ef4444':d<8?'#ef4444':d<20?'#eab308':'#22c55e';
+    const wl=W[s.wallet];
+    return`<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:#171c2e;border-radius:9px;margin-bottom:6px;border-left:3px solid ${col}">
+      <div><div style="font-size:12px;font-weight:700;margin-bottom:2px">${catIco(s.cat)} ${s.desc}</div><div style="font-size:10px;color:#64748b">${fmtS(s.date)}${wl?' · '+wl.icon+' '+wl.name:''}</div></div>
+      <div style="text-align:right;flex-shrink:0"><div style="font-size:14px;font-weight:800;color:${col}">${eur(s.amount)}</div><div style="font-size:10px;color:${col}">${d<0?'SCADUTO':d===0?'OGGI!':d+'gg'}</div></div>
+    </div>`;
+  }).join(''):'<div class="empty">Nessuna scadenza imminente 🎉</div>';
+  // personal
+  const bycat={};
+  TX.filter(t=>t.type==='personal').forEach(t=>{bycat[t.cat]=(bycat[t.cat]||0)+t.amount;});
+  const sorted=Object.entries(bycat).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  document.getElementById('d-personal').innerHTML=(sorted.length?sorted.map(([cat,spent])=>{
+    const budget=PB[cat]||0;const pct=budget>0?Math.min(100,Math.round(spent/budget*100)):100;
+    const col=budget>0?(spent>budget?'#ef4444':pct>80?'#eab308':'#22c55e'):'#818cf8';
+    return`<div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span style="font-weight:700">${cat}</span><span style="color:${col};font-weight:800">${eur(spent)}${budget>0?' / '+eur(budget):' (no limite)'}</span></div><div class="pbar"><div class="pfill" style="width:${budget>0?pct:30}%;background:${col}"></div></div></div>`;
+  }).join('')+'<div style="margin-top:8px"><button class="btn btn-s btn-sm" onclick="go(\'budget\')" style="width:100%;font-size:11px">🎯 Gestisci budget mensile</button></div>'
+  :'<div class="empty">Nessuna spesa personale registrata</div>');
+  // tips
+  renderTips('d-tips',income,out);
+}
+
+function renderTips(elId,income,out){
+  const tips=[];
+  const openInv=INV.filter(f=>f.status==='pending'||f.status==='overdue').reduce((a,f)=>a+f.amount,0);
+  const ovInv=INV.filter(f=>f.status==='overdue');
+  if(ovInv.length)tips.push({cls:'al-r',ico:'🔴',title:`${ovInv.length} fattura/e scadute`,body:`Totale non incassato: ${eur(ovInv.reduce((a,f)=>a+f.amount,0))}. Invia subito un sollecito ai clienti.`});
+  const soonIVA=SC.filter(s=>s.cat==='piva'&&!s.paid&&dl(s.date)<=30);
+  if(soonIVA.length)tips.push({cls:'al-w',ico:'⚡',title:'Scadenza fiscale entro 30 giorni',body:'Verifica liquidità per: '+soonIVA.map(s=>s.desc+' ('+eur(s.amount)+')').join(', ')+'.'});
+  if(income>0)tips.push({cls:'al-b',ico:'📊',title:'Accantonamento tasse P.IVA',body:`Sul fatturato stimato, accantona almeno il 28% (${eur(income*0.28)}) per IVA, IRPEF e contributi.`});
+  const openLoans=PR.filter(p=>p.status==='open'&&dl(p.due)<=15);
+  if(openLoans.length)tips.push({cls:'al-g',ico:'🤝',title:'Prestiti in scadenza',body:openLoans.map(p=>p.name+' — '+eur(p.amount)+' entro '+fmtS(p.due)).join(' · ')});
+  const el=document.getElementById(elId);
+  if(!el)return;
+  el.innerHTML=tips.slice(0,4).map(tip=>`<div class="al ${tip.cls}"><div style="font-size:16px;flex-shrink:0">${tip.ico}</div><div class="al-t"><div class="al-ti">${tip.title}</div>${tip.body}</div></div>`).join('');
+}
+
+// ─── WALLETS ────────────────────────────────────────────
+function renderWltSummary(){
+  document.getElementById('wlt-summary').innerHTML=Object.entries(W).map(([k,w])=>`
+    <div class="wlt" style="background:${w.bg};border-color:${w.br}" onclick="go('wallets')">
+      <div class="wlt-ico">${w.icon}</div>
+      <div class="wlt-name" style="color:${w.col}">${w.name}</div>
+      <div class="wlt-bal" style="color:${w.col}">${eur(w.bal)}</div>
+      <div class="wlt-sub">saldo disponibile</div>
+    </div>`).join('');
+  const tot=Object.values(W).reduce((a,w)=>a+w.bal,0);
+  const el=document.getElementById('d-tot');if(el)el.textContent=eur(tot);
+}
+function renderWallets(){
+  document.getElementById('wlt-full').innerHTML=Object.entries(W).map(([k,w])=>`
+    <div class="met" style="border-left:3px solid ${w.col}">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <span style="font-size:24px">${w.icon}</span>
+        <span class="tag" style="background:${w.bg};color:${w.col};font-size:11px;padding:3px 8px">${w.name}</span>
+      </div>
+      <div class="mv" style="color:${w.col}">${eur(w.bal)}</div>
+      <div style="font-size:10px;color:#64748b;margin-top:4px">saldo attuale</div>
+    </div>`).join('');
+  const chips=`<div class="chip${fWF==='all'?' active':''}" onclick="fW('all',this)">Tutti</div>`
+    +Object.entries(W).map(([k,w])=>`<div class="chip${fWF===k?' active':''}" onclick="fW('${k}',this)">${w.icon} ${w.name}</div>`).join('');
+  document.getElementById('wlt-chips').innerHTML=chips;
+  renderWltTx();
+}
+function fW(f,el){fWF=f;document.querySelectorAll('#wlt-chips .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');renderWltTx();}
+function renderWltTx(){
+  const list=fWF==='all'?TX:TX.filter(t=>t.wallet===fWF);
+  document.getElementById('wlt-tx').innerHTML=list.length?list.map(txHTML).join(''):'<div class="empty">Nessun movimento in questo portafoglio</div>';
+}
+
+// ─── MOVIMENTI ──────────────────────────────────────────
+function renderTx(){
+  const q=(document.getElementById('tx-q')?.value||'').toLowerCase().trim();
+  const fd=document.getElementById('tx-fd')?.value,ft=document.getElementById('tx-ft')?.value||'00:00';
+  const td=document.getElementById('tx-td')?.value,tt=document.getElementById('tx-tt')?.value||'23:59';
+  let list=[...TX];
+  if(fTT!=='all')list=list.filter(t=>t.type===fTT);
+  if(fTC!=='all')list=list.filter(t=>t.cat.toLowerCase().includes(fTC.toLowerCase()));
+  if(q)list=list.filter(t=>[t.desc,t.cat,t.prj,t.sub,t.note].join(' ').toLowerCase().includes(q));
+  if(fd)list=list.filter(t=>(t.date+' '+(t.time||'00:00'))>=(fd+' '+ft));
+  if(td)list=list.filter(t=>(t.date+' '+(t.time||'00:00'))<=(td+' '+tt));
+  const cntEl=document.getElementById('tx-count');
+  if(cntEl)cntEl.textContent=list.length+' moviment'+(list.length===1?'o':'i')+(list.length<TX.length?' (filtrati su '+TX.length+' totali)':'');
+  document.getElementById('tx-list').innerHTML=list.length?list.map(txHTML).join(''):'<div class="empty">Nessun movimento trovato</div>';
+}
+function fTxT(f,el){fTT=f;document.querySelectorAll('#tx-type-row .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');renderTx();}
+function fTxC(f,el){fTC=f;document.querySelectorAll('#tx-cat-row .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');renderTx();}
+
+// ─── PROGETTI ───────────────────────────────────────────
+function renderPrj(){
+  document.getElementById('prj-list').innerHTML=PRJ.map(p=>{
+    const pct=p.budget>0?Math.min(100,Math.round(p.spent/p.budget*100)):0;
+    const bc=pct>100?'#ef4444':pct>80?'#eab308':'#22c55e';
+    return`<div class="prj-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px">
+        <div style="font-size:14px;font-weight:800">${p.name}</div>
+        <span class="tag ${p.bc}">${p.badge}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:#64748b;margin-bottom:2px">
+        <span>Speso ${eur(p.spent)} / Budget ${eur(p.budget)}</span>
+        <span style="font-weight:800;color:${bc}">${pct}%</span>
+      </div>
+      <div class="pbar"><div class="pfill" style="width:${Math.min(pct,100)}%;background:${bc}"></div></div>
+      <div style="display:flex;gap:14px;margin-bottom:11px">
+        <div style="font-size:10px;color:#64748b">Anticipo<div style="font-size:13px;font-weight:800;color:#f97316">${eur(p.advance)}</div></div>
+        <div style="font-size:10px;color:#64748b">Rientro<div style="font-size:13px;font-weight:800;color:#22c55e">${p.rientro}</div></div>
+        <div style="font-size:10px;color:#64748b">ROI<div style="font-size:13px;font-weight:800;color:#818cf8">${p.roi}</div></div>
+      </div>
+      <div style="font-size:10px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px">Sotto-progetti (${p.subs.length})</div>
+      ${p.subs.map(s=>`<div class="sub-item">
+        <div style="width:6px;height:6px;border-radius:50%;background:${statCols[s.status]||'#64748b'};flex-shrink:0"></div>
+        <div style="flex:1;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${s.name}</div>
+        ${s.owner&&s.owner!=='—'?`<span style="font-size:10px;color:#64748b">${s.owner}</span>`:''}
+        ${s.due?`<span style="font-size:10px;color:#475569">${fmtS(s.due)}</span>`:''}
+        <span class="tag tgr" style="font-size:10px">${s.status}</span>
+        <div style="font-size:11px;color:#64748b;min-width:50px;text-align:right">${s.spent>0?eur(s.spent):''}</div>
+      </div>`).join('')}
+      <button class="btn btn-s btn-sm" style="margin-top:8px" onclick="go('add');setTab('sottoprogetto');setTimeout(()=>{const el=document.getElementById('spp');if(el)Array.from(el.options).forEach(o=>{if(o.value==='${p.id}')o.selected=true;});},50)">+ Aggiungi sotto-progetto</button>
+    </div>`;
+  }).join('')||'<div class="empty">Nessun progetto. Creane uno dalla sezione ➕ Aggiungi.</div>';
+}
+
+// ─── PRESTITI ───────────────────────────────────────────
+function renderPr(){
+  const tot=PR.reduce((a,p)=>a+p.amount,0);
+  const openAmt=PR.filter(p=>p.status==='open').reduce((a,p)=>a+p.amount,0);
+  const closedAmt=PR.filter(p=>p.status==='closed').reduce((a,p)=>a+p.amount,0);
+  document.getElementById('pr-tot').textContent=eur(tot);
+  document.getElementById('pr-open').textContent=eur(openAmt);
+  document.getElementById('pr-closed').textContent=eur(closedAmt);
+  const list=fPRF==='all'?PR:PR.filter(p=>p.status===fPRF);
+  document.getElementById('pr-list').innerHTML=list.length?list.map(p=>{
+    const d=dl(p.due),isOv=p.status==='open'&&d<0,isWn=p.status==='open'&&d>=0&&d<=15;
+    const pill=p.status==='closed'
+      ?`<span class="pill pill-g">✓ Restituito ${fmtS(p.closedDate)}</span>`
+      :isOv?`<span class="pill pill-r">⚠ Scaduto ${Math.abs(d)}gg fa</span>`
+      :isWn?`<span class="pill pill-y">⏳ tra ${d}gg</span>`
+      :`<span class="pill pill-b">🗓 tra ${d}gg</span>`;
+    const wlClose=p.closedW?W[p.closedW]:null;
+    return`<div class="tx" style="align-items:flex-start;flex-wrap:wrap;gap:10px">
+      <div class="avatar" style="background:${p.col}22;color:${p.col}">${p.ini}</div>
+      <div style="flex:1;min-width:120px">
+        <div style="font-size:14px;font-weight:800;margin-bottom:3px">${p.name}</div>
+        <div style="font-size:10px;color:#64748b;display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <span>📅 ${fmt(p.date)}</span>
+          <span>⏰ Scad: ${fmt(p.due)}</span>
+          <span>${p.method}</span>
+          ${p.note?`<span style="font-style:italic">${p.note}</span>`:''}
+          ${wlClose?`<span style="color:#22c55e">↩ ricevuto via ${wlClose.icon} ${wlClose.name}</span>`:''}
+        </div>
+        <div style="margin-top:6px">${pill}</div>
+      </div>
+      <div style="text-align:right;flex-shrink:0">
+        <div style="font-size:17px;font-weight:800;color:${p.status==='closed'?'#22c55e':'#f97316'}">${eur(p.amount)}</div>
+        ${p.status==='open'?`
+          <div style="margin-top:7px;display:flex;flex-direction:column;gap:4px;align-items:flex-end">
+            <div style="font-size:10px;color:#64748b;font-weight:700">Ricevuto tramite:</div>
+            <select class="fc" id="rm${p.id}" style="font-size:11px;padding:4px 8px;width:150px">
+              <option value="contanti">💵 Contanti</option>
+              <option value="paypal">🔵 PayPal</option>
+              <option value="buddybank">🟣 Buddybank</option>
+              <option value="amex">💳 AMEX</option>
+            </select>
+            <button class="btn-ok" onclick="markRest(${p.id})">✓ Segna come restituito</button>
+          </div>`:''}
+      </div>
+    </div>`;
+  }).join(''):'<div class="empty">Nessun prestito in questa categoria.</div>';
+}
+function markRest(id){
+  const p=PR.find(x=>x.id===id);if(!p)return;
+  const sel=document.getElementById('rm'+id);
+  const wk=sel?sel.value:'contanti';
+  p.status='closed';p.closedDate=today;p.closedW=wk;
+  if(W[wk]){W[wk].bal+=p.amount;toast(`✅ +${eur(p.amount)} aggiunto a ${W[wk].icon} ${W[wk].name}`);}
+  renderPr();renderWltSummary();
+}
+function fPr(f,el){fPRF=f;document.querySelectorAll('#sec-prestiti .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');renderPr();}
+
+// ─── FATTURE ────────────────────────────────────────────
+function renderInv(){
+  const tot=INV.reduce((a,f)=>a+f.amount,0);
+  const pend=INV.filter(f=>f.status==='pending').reduce((a,f)=>a+f.amount,0);
+  const ov=INV.filter(f=>f.status==='overdue').reduce((a,f)=>a+f.amount,0);
+  document.getElementById('inv-tot').textContent=eur(tot);
+  document.getElementById('inv-pend').textContent=eur(pend);
+  document.getElementById('inv-ov').textContent=eur(ov);
+  document.getElementById('inv-body').innerHTML=INV.map((f,i)=>{
+    const sp={paid:`<span class="pill pill-g">✓ Pagata</span>`,pending:`<span class="pill pill-y">⏳ In attesa</span>`,overdue:`<span class="pill pill-r">⚠ Scaduta</span>`}[f.status];
+    const ac=f.status!=='paid'?`<button class="btn-ok" style="font-size:11px;padding:4px 8px" onclick="INV[${i}].status='paid';renderInv();toast('✅ Fattura ${f.num} segnata pagata')">✓ Incassata</button>`:'<span style="font-size:10px;color:#475569">—</span>';
+    const amtCol={paid:'#22c55e',pending:'#eab308',overdue:'#ef4444'}[f.status];
+    return`<tr>
+      <td style="color:#475569;font-size:10px;font-weight:700">${f.num}</td>
+      <td><div style="font-weight:700;font-size:12px">${f.name}</div><div style="font-size:10px;color:#64748b">${f.company}</div>${f.piva?`<div style="font-size:9px;color:#475569">${f.piva}</div>`:''}</td>
+      <td style="font-size:11px">${f.prj}<div style="font-size:10px;color:#64748b;margin-top:1px">${f.desc}</div></td>
+      <td style="font-weight:800;color:${amtCol}">${eur(f.amount)}</td>
+      <td style="color:#64748b;font-size:11px">${fmtS(f.due)}</td>
+      <td>${sp}</td>
+      <td>${ac}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ─── SCADENZE ───────────────────────────────────────────
+function renderSc(){
+  const now=new Date();
+  const d30=SC.filter(s=>!s.paid&&dl(s.date)>=0&&dl(s.date)<=30).reduce((a,s)=>a+s.amount,0);
+  const d90=SC.filter(s=>!s.paid&&dl(s.date)>0&&dl(s.date)<=90).reduce((a,s)=>a+s.amount,0);
+  const rec=SC.filter(s=>s.recur==='yearly').reduce((a,s)=>a+s.amount,0);
+  document.getElementById('sc-30').textContent=eur(d30);
+  document.getElementById('sc-90').textContent=eur(d90);
+  document.getElementById('sc-rec').textContent=eur(rec);
+  const list=fSCF==='all'?SC:SC.filter(s=>s.cat===fSCF);
+  const sorted=[...list].sort((a,b)=>new Date(a.date)-new Date(b.date));
+  document.getElementById('sc-list').innerHTML=sorted.length?sorted.map(s=>{
+    const d=dl(s.date);
+    const col=s.paid?'#475569':d<0?'#ef4444':d<15?'#ef4444':d<30?'#eab308':'#22c55e';
+    const wl=W[s.wallet];
+    return`<div class="scad-card" style="border-left-color:${col};opacity:${s.paid?.5:1}">
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:700;margin-bottom:3px">${catIco(s.cat)} ${s.desc}</div>
+        <div style="font-size:10px;color:#64748b;display:flex;flex-wrap:wrap;gap:8px">
+          <span>📅 ${fmt(s.date)}</span>
+          ${wl?`<span>${wl.icon} ${wl.name}</span>`:''}
+          <span class="tag tgr" style="font-size:9px">🔄 ${recurL(s.recur)}</span>
+        </div>
+      </div>
+      <div style="text-align:right;flex-shrink:0">
+        <div style="font-size:15px;font-weight:800;color:${col}">${eur(s.amount)}</div>
+        <div style="font-size:10px;color:${col};margin-bottom:5px">${s.paid?'✓ Pagato':d<0?'SCADUTO':d===0?'OGGI!':'tra '+d+'gg'}</div>
+        ${!s.paid?`<button class="btn-ok" onclick="markScPaid(${s.id})">✓ Pagato</button>`:''}
+      </div>
+    </div>`;
+  }).join(''):'<div class="empty">Nessuna scadenza in questa categoria.</div>';
+}
+function markScPaid(id){
+  const s=SC.find(x=>x.id===id);if(!s)return;
+  s.paid=true;
+  if(W[s.wallet]){W[s.wallet].bal-=s.amount;toast(`💸 -${eur(s.amount)} da ${W[s.wallet].icon} ${W[s.wallet].name}`,'#eab308');}
+  renderSc();renderWltSummary();
+}
+function fSc(f,el){fSCF=f;document.querySelectorAll('#sec-scad .chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');renderSc();}
+
+// ─── REPORT ─────────────────────────────────────────────
+function renderReport(){
+  const months=[...new Set(TX.map(t=>t.date.slice(0,7)))].sort().reverse();
+  const sel=document.getElementById('rep-month');
+  if(sel.options.length===0){
+    months.forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=new Date(m+'-01').toLocaleDateString('it-IT',{month:'long',year:'numeric'});sel.appendChild(o);});
+  }
+  const cur=sel.value||months[0];
+  const mTx=TX.filter(t=>t.date.startsWith(cur));
+  const income=mTx.filter(t=>t.type==='income').reduce((a,t)=>a+t.amount,0);
+  const expense=mTx.filter(t=>['expense','personal'].includes(t.type)).reduce((a,t)=>a+t.amount,0);
+  const net=income-expense;
+  document.getElementById('rep-metrics').innerHTML=`
+    <div style="background:#171c2e;border-radius:9px;padding:13px;text-align:center"><div style="font-size:10px;color:#64748b;margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px">Entrate</div><div style="font-size:20px;font-weight:800;color:#22c55e">${eur(income)}</div></div>
+    <div style="background:#171c2e;border-radius:9px;padding:13px;text-align:center"><div style="font-size:10px;color:#64748b;margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px">Uscite</div><div style="font-size:20px;font-weight:800;color:#ef4444">${eur(expense)}</div></div>
+    <div style="background:#171c2e;border-radius:9px;padding:13px;text-align:center"><div style="font-size:10px;color:#64748b;margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px">Cash flow netto</div><div style="font-size:20px;font-weight:800;color:${net>=0?'#22c55e':'#ef4444'}">${net>=0?'+':''}${eur(net)}</div></div>`;
+  const bycat={};
+  mTx.filter(t=>t.type==='personal').forEach(t=>{bycat[t.cat]=(bycat[t.cat]||0)+t.amount;});
+  document.getElementById('rep-cats').innerHTML=Object.entries(bycat).sort((a,b)=>b[1]-a[1]).map(([cat,spent])=>{
+    const budget=PB[cat]||0;const pct=budget>0?Math.min(100,Math.round(spent/budget*100)):100;
+    const col=budget>0?(spent>budget?'#ef4444':pct>80?'#eab308':'#22c55e'):'#818cf8';
+    return`<div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span style="font-weight:700">${cat}</span><span style="color:${col};font-weight:800">${eur(spent)}${budget>0?' / '+eur(budget):''}</span></div>
+        <div class="pbar" style="margin:0"><div class="pfill" style="width:${budget>0?pct:30}%;background:${col}"></div></div>
+      </div>
+      <div style="font-size:12px;font-weight:800;color:${col};width:35px;text-align:right">${budget>0?pct+'%':'—'}</div>
+    </div>`;
+  }).join('')||'<div class="empty">Nessuna spesa personale in questo mese.</div>';
+  document.getElementById('rep-cats').innerHTML+=`<div style="margin-top:10px"><button class="btn btn-s btn-sm" onclick="go('budget')" style="font-size:11px">🎯 Modifica budget mensile</button></div>`;
+  renderTips('rep-tips',income,expense);
+}
+
+// ─── ADD FORMS ──────────────────────────────────────────
+function addTx(){
+  const type=document.getElementById('mt').value;
+  const amount=parseFloat(document.getElementById('ma').value)||0;
+  if(!amount){toast('Inserisci un importo valido','#ef4444');return;}
+  const desc=document.getElementById('md').value.trim()||'Nuovo movimento';
+  const cat=document.getElementById('mc').value;
+  const prj=document.getElementById('mp').value||'';
+  const sub=document.getElementById('ms').value||'';
+  const wallet=document.getElementById('mw').value;
+  const date=document.getElementById('mdate').value||today;
+  const time=document.getElementById('mtime').value||new Date().toTimeString().slice(0,5);
+  const note=document.getElementById('mnote').value.trim();
+  if(amount>0&&W[wallet]){
+    if(['expense','personal'].includes(type))W[wallet].bal-=amount;
+    else if(type==='income')W[wallet].bal+=amount;
+  }
+  TX.unshift({id:Date.now(),type,amount,desc,cat,prj,sub,wallet,date,time,note,icon:tIco(type)});
+  document.getElementById('ma').value='';document.getElementById('md').value='';document.getElementById('mnote').value='';
+  toast(`✅ Movimento aggiunto: ${tSign(type)}${eur(amount)}`);
+  go('dash');
+}
+
+function addPrestito(){
+  const name=document.getElementById('pn').value.trim()||'Persona';
+  const amount=parseFloat(document.getElementById('pa').value)||0;
+  if(!amount){toast('Inserisci un importo valido','#ef4444');return;}
+  const wallet=document.getElementById('pw').value;
+  const method=document.getElementById('pm').value;
+  const date=document.getElementById('pd').value||today;
+  const due=document.getElementById('pdue').value||today;
+  const note=document.getElementById('pnote').value.trim();
+  if(W[wallet])W[wallet].bal-=amount;
+  const ini=name.split(' ').map(w=>w[0]||'').join('').toUpperCase().slice(0,2)||'??';
+  const cols=['#818cf8','#22c55e','#eab308','#f97316','#ef4444','#a855f7'];
+  PR.unshift({id:Date.now(),name,ini,col:cols[PR.length%cols.length],amount,date,due,method,note,status:'open'});
+  toast(`🤝 Prestito a ${name} registrato: ${eur(amount)}`);
+  go('prestiti');
+}
+
+function addFattura(){
+  const name=document.getElementById('fn').value.trim()||'Cliente';
+  const company=document.getElementById('fco').value.trim();
+  const piva=document.getElementById('fpiva').value.trim();
+  const email=document.getElementById('fmail').value.trim();
+  const amount=parseFloat(document.getElementById('famt').value)||0;
+  if(!amount){toast('Inserisci un importo valido','#ef4444');return;}
+  const prj=document.getElementById('fprj').value;
+  const desc=document.getElementById('fdesc').value.trim()||'Servizio';
+  const due=document.getElementById('fdue').value||today;
+  const num='INV-'+String(INV.length+1).padStart(3,'0');
+  INV.unshift({num,name,company,piva,email,prj,desc,amount,due,status:'pending'});
+  toast(`🧾 Fattura ${num} emessa per ${eur(amount)}`);
+  go('inv');
+}
+
+function addScad(){
+  const desc=document.getElementById('sd').value.trim()||'Scadenza';
+  const amount=parseFloat(document.getElementById('sa').value)||0;
+  if(!amount){toast('Inserisci un importo valido','#ef4444');return;}
+  const cat=document.getElementById('scat').value;
+  const date=document.getElementById('sdate').value||today;
+  const recur=document.getElementById('sr').value;
+  const wallet=document.getElementById('sw').value;
+  SC.push({id:Date.now(),desc,amount,date,cat,wallet,recur,paid:false});
+  toast(`📅 Scadenza salvata: ${desc}`);
+  go('scad');
+}
+
+function addProgetto(){
+  const name=document.getElementById('npn').value.trim()||'Nuovo progetto';
+  const budget=parseFloat(document.getElementById('npb').value)||0;
+  const roi=document.getElementById('nproi').value.trim()||'—';
+  const rientro=document.getElementById('nprn').value.trim()||'—';
+  const badge=document.getElementById('npt').value;
+  PRJ.push({id:Date.now(),name,badge,bc:'tb',budget,spent:0,advance:0,rientro,roi,col:'#818cf8',subs:[]});
+  toast(`🚀 Progetto "${name}" creato!`);
+  go('prj');
+}
+
+function addSub(){
+  const pid=parseInt(document.getElementById('spp').value);
+  const p=PRJ.find(x=>x.id===pid);
+  if(!p){toast('Seleziona un progetto padre','#ef4444');return;}
+  const name=document.getElementById('spn').value.trim()||'Sotto-progetto';
+  const status=document.getElementById('sps').value;
+  const owner=document.getElementById('spow').value.trim();
+  const due=document.getElementById('spdue').value;
+  const note=document.getElementById('spnote').value.trim();
+  const budget=parseFloat(document.getElementById('spb').value)||0;
+  p.subs.push({name,status,col:statCols[status]||'#64748b',spent:0,owner,due,note,budget});
+  toast(`🔖 Sotto-progetto "${name}" aggiunto a ${p.name}`);
+  go('prj');
+}
+
+// ─── BUDGET ─────────────────────────────────────────────
+function getBudgetMonth(){return document.getElementById('bud-month')?.value||today.slice(0,7);}
+
+function populateBudgetMonths(selId){
+  const months=[...new Set(TX.map(t=>t.date.slice(0,7)))].sort().reverse();
+  if(!months.includes(today.slice(0,7)))months.unshift(today.slice(0,7));
+  const sel=document.getElementById(selId);
+  if(!sel||sel.options.length>0)return;
+  months.forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=new Date(m+'-01').toLocaleDateString('it-IT',{month:'long',year:'numeric'});sel.appendChild(o);});
+}
+
+function getSpentByMonth(month){
+  const bycat={};
+  TX.filter(t=>t.type==='personal'&&t.date.startsWith(month)).forEach(t=>{bycat[t.cat]=(bycat[t.cat]||0)+t.amount;});
+  return bycat;
+}
+
+function renderBudget(){
+  populateBudgetMonths('bud-month');
+  const month=getBudgetMonth();
+  const spent=getSpentByMonth(month);
+  const cats=CATS.personal;
+
+  // overview metrics
+  const totalBudget=Object.values(PB).reduce((a,v)=>a+v,0);
+  const totalSpent=Object.values(spent).reduce((a,v)=>a+v,0);
+  const remaining=totalBudget-totalSpent;
+  const overCount=cats.filter(c=>PB[c]>0&&(spent[c]||0)>PB[c]).length;
+  const onTrack=cats.filter(c=>PB[c]>0&&(spent[c]||0)<=PB[c]*0.7).length;
+  document.getElementById('bud-overview').innerHTML=`
+    <div class="met"><div class="ml">Budget totale</div><div class="mv" style="color:#818cf8">${eur(totalBudget)}</div><div style="font-size:10px;color:#64748b">tutte le categorie</div></div>
+    <div class="met"><div class="ml">Speso finora</div><div class="mv" style="color:${totalSpent>totalBudget?'#ef4444':'#eab308'}">${eur(totalSpent)}</div><div style="font-size:10px;color:#64748b">spese personali mese</div></div>
+    <div class="met"><div class="ml">Rimanente</div><div class="mv" style="color:${remaining>=0?'#22c55e':'#ef4444'}">${remaining>=0?'':'- '}${eur(Math.abs(remaining))}</div><div style="font-size:10px;color:#64748b">${remaining>=0?'disponibile':'sforato'}</div></div>
+    <div class="met"><div class="ml">Categorie sforate</div><div class="mv" style="color:${overCount>0?'#ef4444':'#22c55e'}">${overCount}</div><div style="font-size:10px;color:#64748b">${onTrack} categorie ok 🎉</div></div>`;
+
+  // alerts for over-budget
+  const overCats=cats.filter(c=>PB[c]>0&&(spent[c]||0)>PB[c]);
+  const warnCats=cats.filter(c=>PB[c]>0&&(spent[c]||0)>PB[c]*0.8&&(spent[c]||0)<=PB[c]);
+  let alerts='';
+  overCats.forEach(c=>{const over=(spent[c]||0)-PB[c];alerts+=`<div class="al al-r"><div style="font-size:15px">🚨</div><div class="al-t"><div class="al-ti">${c} — budget sforato di ${eur(over)}</div>Hai speso ${eur(spent[c]||0)} su un budget di ${eur(PB[c])}. Considera di ridurre le spese in questa categoria.</div></div>`;});
+  warnCats.forEach(c=>{const pct=Math.round((spent[c]||0)/PB[c]*100);alerts+=`<div class="al al-w"><div style="font-size:15px">⚠️</div><div class="al-t"><div class="al-ti">${c} — ${pct}% del budget usato</div>Hai speso ${eur(spent[c]||0)} su ${eur(PB[c])}. Rimangono ${eur(PB[c]-(spent[c]||0))}.</div></div>`;});
+  document.getElementById('bud-alerts').innerHTML=alerts;
+
+  // category grid cards (only categories with budget or spending)
+  const activeCats=cats.filter(c=>PB[c]>0||(spent[c]||0)>0);
+  document.getElementById('bud-grid').innerHTML=activeCats.map(c=>{
+    const b=PB[c]||0,s=spent[c]||0;
+    const pct=b>0?Math.min(100,Math.round(s/b*100)):100;
+    const col=s>b?'#ef4444':pct>80?'#eab308':'#22c55e';
+    const rem=b>0?b-s:0;
+    const daysInMonth=new Date(month.slice(0,4),parseInt(month.slice(5,7)),0).getDate();
+    const dayOfMonth=month===today.slice(0,7)?new Date().getDate():daysInMonth;
+    const dailyLeft=b>0&&rem>0?rem/Math.max(1,daysInMonth-dayOfMonth):0;
+    return`<div class="card" style="padding:14px;border-color:${col}33">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+        <div>
+          <div style="font-size:13px;font-weight:800;margin-bottom:2px">${c}</div>
+          <div style="font-size:10px;color:#64748b">${b>0?'Budget: '+eur(b):'Nessun limite'}</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:16px;font-weight:800;color:${col}">${eur(s)}</div>
+          ${b>0?`<div style="font-size:10px;color:${col}">${pct}%</div>`:''}
+        </div>
+      </div>
+      ${b>0?`<div class="pbar" style="margin-bottom:8px"><div class="pfill" style="width:${pct}%;background:${col}"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:#64748b">
+        <span>${s>b?'⚠ Sforato di '+eur(s-b):'Rimane '+eur(rem)}</span>
+        ${dailyLeft>0?`<span>~${eur(dailyLeft)}/giorno</span>`:''}
+      </div>`:`<div style="font-size:10px;color:#475569;margin-top:4px">Clicca ⚙️ per impostare un limite</div>`}
+    </div>`;
+  }).join('')||'<div class="empty" style="grid-column:1/-1">Nessuna spesa personale registrata questo mese.</div>';
+
+  // summary table (all cats)
+  document.getElementById('bud-table').innerHTML=`
+    <table class="tbl" style="table-layout:fixed">
+      <colgroup><col style="width:45%"><col style="width:18%"><col style="width:18%"><col style="width:19%"></colgroup>
+      <thead><tr><th>Categoria</th><th>Budget</th><th>Speso</th><th>Stato</th></tr></thead>
+      <tbody>${cats.map(c=>{
+        const b=PB[c]||0,s=spent[c]||0;
+        const pct=b>0?Math.round(s/b*100):s>0?999:0;
+        const col=s>b&&b>0?'#ef4444':pct>80&&b>0?'#eab308':s>0?'#22c55e':'#475569';
+        const status=b===0&&s===0?'<span style="color:#475569;font-size:11px">—</span>':
+          b===0?`<span class="tag tgr">No limite</span>`:
+          s>b?`<span class="pill pill-r">🚨 +${eur(s-b)}</span>`:
+          pct>80?`<span class="pill pill-y">⚠ ${pct}%</span>`:
+          `<span class="pill pill-g">✓ ${pct}%</span>`;
+        return`<tr>
+          <td style="font-weight:${s>0?700:400};color:${s>0?'#e2e8f0':'#64748b'}">${c}</td>
+          <td style="color:#818cf8;font-weight:700">${b>0?eur(b):'—'}</td>
+          <td style="color:${col};font-weight:${s>0?700:400}">${s>0?eur(s):'€0,00'}</td>
+          <td>${status}</td>
+        </tr>`;
+      }).join('')}</tbody>
+    </table>`;
+}
+
+function populateBudgetForm(){
+  const cats=CATS.personal;
+  document.getElementById('budget-form-grid').innerHTML=`
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px">
+      ${cats.map(c=>`
+        <div class="fg">
+          <label>${c}</label>
+          <div style="display:flex;align-items:center;gap:6px">
+            <span style="color:#64748b;font-size:13px">€</span>
+            <input class="fc" type="number" id="bud-input-${c.replace(/[^a-z0-9]/gi,'_')}" value="${PB[c]||0}" placeholder="0" step="10" min="0" style="flex:1">
+            <span style="font-size:10px;color:#64748b;white-space:nowrap">/mese</span>
+          </div>
+          ${PB[c]>0?`<div style="font-size:10px;color:#475569">Attuale: ${eur(PB[c])}</div>`:'<div style="font-size:10px;color:#475569">0 = nessun limite</div>'}
+        </div>`).join('')}
+    </div>
+    <div style="background:#171c2e;border-radius:9px;padding:11px 14px;margin-top:4px;font-size:12px;color:#64748b;border:1px solid rgba(255,255,255,.06)">
+      💡 Imposta 0 per le categorie senza limite di spesa (es. Viaggi, Regali). Il budget si applica ogni mese.
+    </div>`;
+}
+
+function saveBudgets(){
+  const cats=CATS.personal;
+  cats.forEach(c=>{
+    const key=c.replace(/[^a-z0-9]/gi,'_');
+    const el=document.getElementById('bud-input-'+key);
+    if(el){const v=parseFloat(el.value)||0;PB[c]=v;}
+  });
+  toast('💾 Budget salvati!');
+  go('budget');
+}
+
+// ─── INIT ────────────────────────────────────────────────
+function init(){
+  document.getElementById('mdate').value=today;
+  document.getElementById('mtime').value=new Date().toTimeString().slice(0,5);
+  document.getElementById('pd').value=today;
+  document.getElementById('pdue').value=today;
+  document.getElementById('fdue').value=today;
+  document.getElementById('sdate').value=today;
+  document.getElementById('npstart').value=today;
+  updateCats();
+  populatePrj('mp');
+  populatePrj('fprj');
+  populateSPP();
+  populateBudgetMonths('bud-month');
+  renderDash();
+  setTab('movimento');
+  document.getElementById('mp').addEventListener('change',updateSubs);
+}
+document.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>
